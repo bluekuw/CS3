@@ -160,5 +160,39 @@ class BTree {
 		System.out.println(
 		"......................................................");
 	}
+	
+	public static int findMax(Node curr){
+		if (curr == null){
+			return -1 ; 
+		}
+		int leftMax = findMax(curr.left);
+		int rightMax = findMax(curr.right);
+		
+		return Math.max((int)curr.data, Math.max(leftMax, rightMax));
+		
+	}
+	
+	public static int size(Node curr){
+		if (curr == null){
+			return 0 ; 
+		}
+		
+		int left = size(curr.left);
+		int right = size(curr.right);
+		
+		return left + right + 1 ; 
+	}
+	
+	public static int sum(Node curr){
+		
+		if (curr == null) return 0 ; 
+		
+		int left = sum(curr.left);  // 11 
+		int right = sum(curr.right); // 0
+		
+		return left + right + (int) curr.data ; 
+		
+	}
 
 	}
+
