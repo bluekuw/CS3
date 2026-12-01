@@ -21,6 +21,60 @@ class BTree {
 	public BTree() {
 		root = null;
 	}
+	
+	public void mystry (Node curr){
+		if (curr == null) return ; 
+		
+//		System.out.println(curr.data); pre order traversal 
+		mystry(curr.left);
+//		System.out.println(curr.data); in order traversal 
+		mystry(curr.right);
+//		System.out.println(curr.data); post order traversal 
+		
+	}
+	
+	public int findMax(Node curr){
+		if (curr == null) return -1 ;
+		
+		int leftMax = findMax(curr.left);
+		int rightMax = findMax(curr.right);
+		
+		// curr.data, leftMax, rightMax 
+		
+		return Math.max((int)curr.data, Math.max(leftMax,rightMax));
+	}
+	
+	public int size(Node curr){
+		if (curr == null) return 0 ; 
+		
+		int leftSize = size(curr.left);
+		int rightSize = size(curr.right);
+
+		return 1 + leftSize + rightSize;
+	}
+	
+	
+	
+	public int sum(Node curr){
+		if (curr == null) return 0 ; 
+		
+		int leftSide = sum(curr.left);
+		int rightSide = sum(curr.right);
+		
+		return (int) curr.data + leftSide + rightSide ; 
+	}
+	
+	public int countLeaves(Node curr){
+		if (curr == null) return 0 ; 
+		if (curr.left == null && curr.right == null) return 1 ; 
+		
+		int leftSide = countLeaves(curr.left);
+		int rightSide = countLeaves(curr.right);
+		
+		return leftSide + rightSide ; 
+	}
+	
+	
 
 
 	public void add(Comparable key) {
@@ -161,38 +215,38 @@ class BTree {
 		"......................................................");
 	}
 	
-	public static int findMax(Node curr){
-		if (curr == null){
-			return -1 ; 
-		}
-		int leftMax = findMax(curr.left);
-		int rightMax = findMax(curr.right);
-		
-		return Math.max((int)curr.data, Math.max(leftMax, rightMax));
-		
+//	public static int findMax(Node curr){
+//		if (curr == null){
+//			return -1 ; 
+//		}
+//		int leftMax = findMax(curr.left);
+//		int rightMax = findMax(curr.right);
+//		
+//		return Math.max((int)curr.data, Math.max(leftMax, rightMax));
+//		
+//	}
+//	
+//	public static int size(Node curr){
+//		if (curr == null){
+//			return 0 ; 
+//		}
+//		
+//		int left = size(curr.left);
+//		int right = size(curr.right);
+//		
+//		return left + right + 1 ; 
+//	}
+//	
+//	public static int sum(Node curr){
+//		
+//		if (curr == null) return 0 ; 
+//		
+//		int left = sum(curr.left);  // 11 
+//		int right = sum(curr.right); // 0
+//		
+//		return left + right + (int) curr.data ; 
+//		
+//	}
+//
 	}
-	
-	public static int size(Node curr){
-		if (curr == null){
-			return 0 ; 
-		}
-		
-		int left = size(curr.left);
-		int right = size(curr.right);
-		
-		return left + right + 1 ; 
-	}
-	
-	public static int sum(Node curr){
-		
-		if (curr == null) return 0 ; 
-		
-		int left = sum(curr.left);  // 11 
-		int right = sum(curr.right); // 0
-		
-		return left + right + (int) curr.data ; 
-		
-	}
-
-	}
-
+//
