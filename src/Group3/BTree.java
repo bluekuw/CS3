@@ -215,6 +215,66 @@ class BTree {
 		"......................................................");
 	}
 	
+	
+	
+	
+	
+	
+	
+	
+	
+	public void traverse(Node curr){
+		if (curr == null) return ;
+		// System.out.println(curr.data);
+		// pre order, print before left and right 
+		traverse(curr.left); 
+		// System.out.println(curr.data);
+		// in order, print after you finish the left 
+		traverse(curr.right);
+		// System.out.println(curr.data);
+		// post order, print after you finish both left & right 
+	}
+	
+	public int sumRec(Node curr){
+		if (curr == null) return 0 ; 
+		return (int) curr.data + sumRec(curr.left) + sumRec(curr.right);
+	}
+	
+	public void printLevel(int level){
+		printLevel(root, level, 0);
+	}
+	public void printLevel(Node curr, int level, int currLevel){
+		if (level == currLevel){
+			System.out.print(curr.data + " ");
+			return ; 
+		}
+		if (curr == null){
+			return ; 
+		}
+		printLevel(curr.left, level, currLevel + 1);
+		printLevel(curr.right, level, currLevel + 1);
+	}
+	
+	public String descendingOrder(Node curr){
+		if (curr == null) return " ";
+		 
+		
+		return descendingOrder(curr.right) + 
+		curr.data + descendingOrder(curr.left);
+	}
+	
+	public void deleteSmallerThan(Node curr, Comparable key){
+		if (curr == null){
+			return; 
+		}
+	}
+	
+	
+	
+	
+	
+	
+	
 //	public static int findMax(Node curr){
 //		if (curr == null){
 //			return -1 ; 
