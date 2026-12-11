@@ -160,5 +160,63 @@ class BTree {
 		System.out.println(
 		"......................................................");
 	}
+	
+	public int hight(){
+		return hight(root, 1);
+	}
+	
+	public int hight (Node curr, int count){
+		if (curr == null) return count - 1 ; 
+		
+		return Math.max(hight(curr.left, count + 1),
+				        hight(curr.right,count + 1));
+	}
+	
+	public Node delete (Node curr, Comparable key){
+		// x.compareTo(y), 0 if x == y, - x < y, + x > y
+		if (curr == null) return null ; 
+		
+		int cmp = key.compareTo(curr.data);
+		
+		if (cmp < 0){
+			curr.left = delete(curr.left, key); // 3.left = delete(4,4)
+		}else if (cmp > 0){
+			curr.right = delete(curr.right, key);
+		}else {
+			// case 1 ; ana leaf 
+			if (curr.left == null && curr.right == null){
+				return null ; 
+			}
+			// case 2 : i have only one child 
+			if (curr.left == null) return curr.right ;
+			if (curr.right == null) return curr.left ; 
+			
+			// case 3 ; i have two childrent 
+			
+			Node temp = curr.right ; 
+			while (temp.left != null) temp = temp.left ; 
+			
+			curr.data = temp.data ; 
+			curr.right = delete(curr.right, temp.data);
+		}
+		return curr ; 
+		
+	}
+	
+	public void LevelByLevel(){
+		LinkedList q = new LinkedList();
+		q.insertLast(root);
+		while (!q.isEmpty()){
+			Node curr = (Node) q.removeFirst();
+			System.out.print(curr.data + " ");
+			if (curr.left != null) q.insertLast(curr.left);
+			if (curr.right != null) q.insertLast(curr.right);
+		}
+	}
+	
+	
+	
+	
+	
 
 	}

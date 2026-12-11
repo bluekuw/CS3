@@ -215,11 +215,39 @@ class BTree {
 		"......................................................");
 	}
 	
-	
-	
-	
-	
-	
+	public int getHight(Node curr){
+		return helper(curr, 1);
+	}
+	public int helper (Node curr, int currHight){
+		if (curr == null){
+			return currHight - 1 ; 
+		}
+		int maxLeft = helper(curr.left, currHight + 1);
+		int maxRight = helper(curr.right, currHight + 1);
+		
+		return Math.max(maxLeft, maxRight);
+		
+	}
+	//
+	public Node delete (Node curr, Comparable key){
+		if (curr == null) return null ; 
+		int cmp = key.compareTo(curr.data);// cmp < 0, key is smaller 
+		if (cmp < 0) curr.left = delete(curr.left, key);
+		else if (cmp > 0) curr.right = delete(curr.right, key);
+		else {
+			// case 1 
+			if (curr.left == null && curr.right == null)return null ; 
+			// case 2 
+			if (curr.left == null) return curr.right ; 
+			if (curr.right == null) return curr.left ; 
+			// case 3 
+			Node succ = curr.right ; 
+			while (succ.left != null) succ = succ.left ; 
+			curr.data = succ.data ; 
+			curr.right = delete(curr.right, succ.data);
+		}
+		return curr ;
+	}
 	
 	
 	
@@ -268,6 +296,41 @@ class BTree {
 			return; 
 		}
 	}
+	
+	public void LevelByLevel(){
+		LinkedList q = new LinkedList();
+		q.insertLast(root);
+		
+		while (!q.isEmpty()){
+			Node curr = (Node) q.removeFirst();
+			System.out.println(curr.data);
+			if (curr.left != null) q.insertLast(curr.left);
+			if (curr.right != null) q.insertLast(curr.right);
+		}
+	}
+	
+	public void preOrderIter(){
+		LinkedList st = new LinkedList();
+		st.insertFirst(root);
+		
+		while (!st.isEmpty()){
+			Node curr = (Node) st.removeFirst();
+			System.out.println(curr.data);
+			if (curr.right != null) st.insertFirst(curr.right);
+			if (curr.left != null) st.insertFirst(curr.left);
+		}
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
