@@ -256,6 +256,84 @@ class BTree {
 	}
 	
 	
+	public int getHight (Node curr){
+		if (curr == null) return 0 ; 
+		
+		return 1 + Math.max(getHight(curr.left), getHight(curr.right));
+	}
+	
+	public void printLevel(int level){
+		printLevel(root, level, 0);
+	}
+	
+	public void printLevel(Node curr, int level, int count){
+		if (curr == null) return ; 
+		if (count == level){
+			System.out.print(curr.data + " ");
+			return ; 
+		}
+		printLevel(curr.left, level, count+1);
+		printLevel(curr.right, level, count+1);
+	}
+	
+	public Node delete(Node curr, Comparable key){
+		if (curr == null) return null ; 
+		int cmp = key.compareTo(curr.data);
+		if (cmp < 0){
+			curr.left = delete(curr.left, key);
+		}else if (cmp > 0){
+			curr.right = delete(curr.right, key);
+		}else {
+			// case 1 : leaf ; 
+			if (curr.left == null && curr.right == null) return null ; 
+			
+			// case 2 : one child 
+			if (curr.left == null) return curr.right ; 
+			if (curr.right == null) return curr.left ; 
+			
+			// case 3 : 
+			Node succ = curr.right ; 
+			while (succ.left != null){
+				succ = succ.left ; 
+			}
+			curr.data = succ.data ; 
+			curr.right = delete(curr.right, succ.data);
+		}
+		return curr ; 
+	}
+	
+	public String printDecending(Node curr){
+		if (curr == null) return "" ; 
+		
+		return printDecending(curr.right) + 
+		curr.data + " " + printDecending(curr.left);
+	}
+	
+	public void printLevelByLevel(){
+		LinkedList q = new LinkedList();
+		q.insertLast(root);
+		while (!q.isEmpty()){
+			Node curr = (Node) q.removeFirst();
+			System.out.print(curr.data + " ");
+			if (curr.left != null) q.insertLast(curr.left);
+			if (curr.right != null) q.insertLast(curr.right);
+		}
+	}
+	
+	public void preOrderIter(){
+		LinkedList st = new LinkedList();
+		st.insertFirst(root);
+		while (!st.isEmpty()){
+			Node curr = (Node) st.removeFirst();
+			System.out.print(curr.data + " ");
+			if (curr.right != null) st.insertFirst(curr.right);
+			if (curr.left != null) st.insertFirst(curr.left);
+
+		}
+	}
+	
+	
+	
 	
 	
 	

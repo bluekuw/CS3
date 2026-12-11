@@ -272,8 +272,7 @@ class BTree{
 		if (curr == null){
 			return 0 ; 
 		}
-		
-		return 1 + Math.max(getHight(curr.left), getHight(curr.right))
+		return 1 + Math.max(getHight(curr.left), getHight(curr.right));
 	}
 	
 	
